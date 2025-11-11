@@ -1,0 +1,961 @@
+/* Reset وتأسيس عام */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+:root {
+    --neon-blue: #00f3ff;
+    --neon-pink: #ff00ff;
+    --neon-green: #00ff88;
+    --neon-purple: #9d00ff;
+    --neon-gold: #ffd700;
+    --dark-bg: #0a0a1f;
+    --hologram-blue: rgba(0, 243, 255, 0.1);
+    --hologram-pink: rgba(255, 0, 255, 0.1);
+}
+
+body {
+    background: var(--dark-bg);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* الخلفية الثلاثية الأبعاد */
+.bg-3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+    background: 
+        radial-gradient(circle at 20% 80%, var(--neon-purple) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--neon-blue) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--neon-pink) 0%, transparent 50%);
+    animation: bgPulse 8s ease-in-out infinite;
+}
+
+.hologram-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+}
+
+.floating-pyramids {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.floating-pyramids::before,
+.floating-pyramids::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(45deg, transparent 50%, var(--neon-blue) 50%);
+    animation: pyramidFloat 15s ease-in-out infinite;
+}
+
+.floating-pyramids::before {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-pyramids::after {
+    bottom: 10%;
+    right: 10%;
+    animation-delay: 7.5s;
+}
+
+.neo-circuits {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle, var(--neon-pink) 0%, transparent 70%);
+    opacity: 0.1;
+    animation: circuitPulse 10s ease-in-out infinite;
+}
+
+/* الدوائر الضخمة المتحركة */
+.mega-cycles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.cycle {
+    position: absolute;
+    border: 2px solid;
+    border-radius: 50%;
+    animation: cycleRotate 20s linear infinite;
+}
+
+.cycle-1 {
+    width: 500px;
+    height: 500px;
+    top: -250px;
+    left: -250px;
+    border-color: var(--neon-blue);
+    animation-duration: 25s;
+}
+
+.cycle-2 {
+    width: 800px;
+    height: 800px;
+    bottom: -400px;
+    right: -400px;
+    border-color: var(--neon-pink);
+    animation-duration: 30s;
+    animation-direction: reverse;
+}
+
+.cycle-3 {
+    width: 300px;
+    height: 300px;
+    top: 50%;
+    left: 50%;
+    border-color: var(--neon-green);
+    animation-duration: 15s;
+}
+
+.cycle-4 {
+    width: 600px;
+    height: 600px;
+    bottom: -300px;
+    left: 50%;
+    border-color: var(--neon-purple);
+    animation-duration: 40s;
+}
+
+/* الجسيمات النيون */
+.neon-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.neon-particles::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, var(--neon-blue) 0%, transparent 2%),
+        radial-gradient(circle at 80% 70%, var(--neon-pink) 0%, transparent 2%),
+        radial-gradient(circle at 40% 90%, var(--neon-green) 0%, transparent 2%),
+        radial-gradient(circle at 60% 10%, var(--neon-purple) 0%, transparent 2%);
+    animation: particlesFloat 15s ease-in-out infinite;
+}
+
+/* الكونتينر الرئيسي */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* الهيدر الملوكي */
+.royal-header {
+    text-align: center;
+    padding: 60px 0;
+    position: relative;
+}
+
+.crown-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+.crown {
+    font-size: 4rem;
+    animation: crownGlow 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px var(--neon-gold));
+}
+
+.crown-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, var(--neon-gold) 0%, transparent 70%);
+    opacity: 0.5;
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+/* اللوجو الهولوجرامي */
+.logo-hologram {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 40px;
+    animation: hologramFloat 6s ease-in-out infinite;
+}
+
+.hologram-logo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: 
+        drop-shadow(0 0 20px var(--neon-blue))
+        drop-shadow(0 0 40px var(--neon-pink));
+    animation: logoRotate 20s linear infinite;
+}
+
+.hologram-beam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        var(--neon-blue),
+        var(--neon-pink),
+        var(--neon-green),
+        transparent
+    );
+    border-radius: 50%;
+    animation: beamRotate 10s linear infinite;
+    opacity: 0.3;
+}
+
+.hologram-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 250px;
+    height: 250px;
+    border: 2px solid var(--neon-blue);
+    border-radius: 50%;
+    animation: ringPulse 4s ease-in-out infinite;
+}
+
+/* العنوان النيون */
+.neon-title {
+    position: relative;
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.neon-text {
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: neonFlicker 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+.neon-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink), var(--neon-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.5;
+    filter: blur(10px);
+    z-index: -1;
+    animation: neonFlicker 3s ease-in-out infinite reverse;
+}
+
+/* العنوان الفرعي */
+.subtitle-hologram {
+    position: relative;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(--neon-green);
+}
+
+.hologram-text {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0 10px currentColor;
+}
+
+.hologram-scanner {
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+    animation: scannerMove 3s linear infinite;
+}
+
+/* العرش المتحرك */
+.throne-animation {
+    margin-top: 40px;
+}
+
+.throne {
+    font-size: 3rem;
+    animation: throneBounce 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px var(--neon-gold));
+}
+
+/* القسم الشخصي الهولوجرامي */
+.hologram-profile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin: 80px 0;
+    align-items: center;
+}
+
+.profile-hologram {
+    position: relative;
+    text-align: center;
+}
+
+.hologram-frame {
+    position: relative;
+    width: 350px;
+    height: 450px;
+    margin: 0 auto;
+    border: 3px solid var(--neon-blue);
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(45deg, var(--hologram-blue), var(--hologram-pink));
+    animation: frameGlow 4s ease-in-out infinite;
+}
+
+.profile-image-3d {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.3) hue-rotate(180deg) contrast(1.2);
+    transition: all 0.5s ease;
+}
+
+.hologram-frame:hover .profile-image-3d {
+    filter: sepia(0) hue-rotate(0deg) contrast(1);
+    transform: scale(1.05);
+}
+
+.hologram-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, 
+        transparent 0%, 
+        var(--hologram-blue) 50%, 
+        transparent 100%);
+    animation: overlayScan 6s linear infinite;
+}
+
+.scan-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0%,
+        transparent 2px,
+        rgba(0, 243, 255, 0.1) 2px,
+        rgba(0, 243, 255, 0.1) 4px
+    );
+    animation: scanMove 2s linear infinite;
+}
+
+/* الميداليات الطائرة */
+.floating-medals {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.medal {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    animation: medalFloat 6s ease-in-out infinite;
+    backdrop-filter: blur(10px);
+}
+
+.medal.gold {
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    color: #000;
+    animation-delay: 0s;
+}
+
+.medal.silver {
+    background: linear-gradient(45deg, #c0c0c0, #e8e8e8);
+    color: #000;
+    animation-delay: 2s;
+}
+
+.medal.bronze {
+    background: linear-gradient(45deg, #cd7f32, #e89c5c);
+    color: #000;
+    animation-delay: 4s;
+}
+
+.medal i {
+    font-size: 1rem;
+}
+
+/* المعلومات الملكية */
+.royal-info {
+    color: white;
+}
+
+.section-title-royal {
+    margin-bottom: 30px;
+}
+
+.neon-subtitle {
+    font-size: 2.2rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px currentColor;
+    margin-bottom: 10px;
+    animation: subtitleGlow 4s ease-in-out infinite;
+}
+
+.royal-underline {
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+    animation: underlinePulse 3s ease-in-out infinite;
+}
+
+.royal-bio {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.bio-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.bio-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--neon-blue);
+    transform: translateX(10px);
+}
+
+.bio-icon {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 5px currentColor);
+}
+
+.bio-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.bio-content strong {
+    color: var(--neon-green);
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.bio-content span {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.royal-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.royal-description p {
+    margin-bottom: 10px;
+}
+
+/* قسم القوى الملوكية */
+.powers-section {
+    margin: 100px 0;
+}
+
+.powers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.power-card {
+    position: relative;
+    perspective: 1000px;
+}
+
+.card-hologram {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: all 0.5s ease;
+    animation: cardHologram 8s ease-in-out infinite;
+}
+
+.power-card:nth-child(2) .card-hologram {
+    animation-delay: 2s;
+}
+
+.power-card:nth-child(3) .card-hologram {
+    animation-delay: 4s;
+}
+
+.card-hologram:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    border-color: var(--neon-blue);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        0 0 50px rgba(0, 243, 255, 0.2);
+}
+
+.power-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+.power-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px currentColor;
+}
+
+.power-card p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+.power-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--neon-blue), transparent, var(--neon-pink));
+    border-radius: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.card-hologram:hover .power-glow {
+    opacity: 0.1;
+}
+
+/* مملكة التواصل */
+.kingdom-social {
+    margin: 100px 0;
+}
+
+.kingdom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.kingdom-item {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+.kingdom-item:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: var(--neon-blue);
+    box-shadow: 
+        0 15px 30px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(0, 243, 255, 0.3);
+}
+
+.kingdom-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.kingdom-icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.kingdom-item:hover .kingdom-icon {
+    transform: scale(1.2) rotate(10deg);
+    background: rgba(0, 243, 255, 0.2);
+}
+
+.kingdom-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px currentColor;
+}
+
+.kingdom-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.portal-gate {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.kingdom-item:hover .portal-gate {
+    transform: scaleX(1);
+}
+
+/* بوابة القصر */
+.palace-gates {
+    margin: 100px 0;
+}
+
+.gates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.royal-gate {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 2px solid;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+.whatsapp-gate {
+    border-color: var(--neon-green);
+}
+
+.phone-gate {
+    border-color: var(--neon-gold);
+}
+
+.royal-gate:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 50px currentColor;
+}
+
+.whatsapp-gate:hover {
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 50px var(--neon-green);
+}
+
+.phone-gate:hover {
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 50px var(--neon-gold);
+}
+
+.gate-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-gate .gate-icon {
+    background: var(--neon-green);
+    color: #000;
+}
+
+.phone-gate .gate-icon {
+    background: var(--neon-gold);
+    color: #000;
+}
+
+.royal-gate:hover .gate-icon {
+    transform: scale(1.2) rotate(15deg);
+}
+
+.gate-content h4 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: currentColor;
+}
+
+.gate-content p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.gate-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, currentColor, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.royal-gate:hover .gate-glow {
+    opacity: 0.1;
+}
+
+/* الأنيميشنات */
+@keyframes bgPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+@keyframes pyramidFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+    50% { transform: translateY(-50px) rotate(180deg); opacity: 0.6; }
+}
+
+@keyframes circuitPulse {
+    0%, 100% { transform: scale(1); opacity: 0.1; }
+    50% { transform: scale(1.2); opacity: 0.2; }
+}
+
+@keyframes cycleRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes particlesFloat {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(10px, 10px); }
+    50% { transform: translate(-5px, 15px); }
+    75% { transform: translate(15px, -5px); }
+}
+
+@keyframes crownGlow {
+    0%, 100% { filter: drop-shadow(0 0 20px var(--neon-gold)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 40px var(--neon-gold)); transform: scale(1.1); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+@keyframes hologramFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes logoRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes beamRotate {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes ringPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+
+@keyframes neonFlicker {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px currentColor); }
+    50% { opacity: 0.8; filter: drop-shadow(0 0 20px currentColor) brightness(1.2); }
+}
+
+@keyframes scannerMove {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes throneBounce {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-20px) rotate(5deg); }
+    50% { transform: translateY(0px) rotate(0deg); }
+    75% { transform: translateY(-10px) rotate(-5deg); }
+}
+
+@keyframes frameGlow {
+    0%, 100% { box-shadow: 0 0 20px var(--neon-blue); }
+    50% { box-shadow: 0 0 40px var(--neon-blue), 0 0 60px var(--neon-pink); }
+}
+
+@keyframes overlayScan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+@keyframes scanMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 20px; }
+}
+
+@keyframes medalFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes subtitleGlow {
+    0%, 100% { text-shadow: 0 0 10px var(--neon-blue); }
+    50% { text-shadow: 0 0 20px var(--neon-blue), 0 0 30px var(--neon-pink); }
+}
+
+@keyframes underlinePulse {
+    0%, 100% { transform: scaleX(1); opacity: 1; }
+    50% { transform: scaleX(1.2); opacity: 0.7; }
+}
+
+@keyframes cardHologram {
+    0%, 100% { transform: translateY(0px) rotateX(0deg); }
+    50% { transform: translateY(-15px) rotateX(5deg); }
+}
+
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .hologram-profile {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hologram-frame {
+        width: 280px;
+        height: 350px;
+    }
+
+    .neon-title {
+        font-size: 2.5rem;
+    }
+
+    .neon-subtitle {
+        font-size: 1.8rem;
+    }
+
+    .powers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kingdom-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gates-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .royal-gate {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .kingdom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .neon-title {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 10px;
+    }
+}

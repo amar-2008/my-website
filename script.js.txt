@@ -1,0 +1,443 @@
+// تهيئة الجسيمات النيون
+function initNeonParticles() {
+    const particlesContainer = document.querySelector('.neon-particles');
+    const colors = ['#00f3ff', '#ff00ff', '#00ff88', '#9d00ff', '#ffd700'];
+
+    for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'neon-particle';
+
+        // خصائص عشوائية
+        const size = Math.random() * 4 + 1;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const duration = Math.random() * 10 + 5;
+        const delay = Math.random() * 5;
+
+        // تطبيق الأنماط
+        particle.style.cssText = `
+            position: absolute;
+            width: ${size}px;
+            height: ${size}px;
+            background: ${color};
+            border-radius: 50%;
+            top: ${posY}%;
+            left: ${posX}%;
+            opacity: ${Math.random() * 0.5 + 0.2};
+            filter: blur(${size / 2}px);
+            animation: particleFloat ${duration}s ease-in-out ${delay}s infinite;
+        `;
+
+        particlesContainer.appendChild(particle);
+    }
+}
+
+// إنشاء الأهرامات العائمة
+function createFloatingPyramids() {
+    const pyramidsContainer = document.querySelector('.floating-pyramids');
+    const pyramidCount = 8;
+
+    for (let i = 0; i < pyramidCount; i++) {
+        const pyramid = document.createElement('div');
+        pyramid.className = 'pyramid';
+
+        const size = Math.random() * 100 + 50;
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const duration = Math.random() * 20 + 10;
+        const delay = Math.random() * 10;
+        const color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+
+        pyramid.style.cssText = `
+            position: absolute;
+            width: ${size}px;
+            height: ${size}px;
+            background: conic-gradient(from 45deg, transparent, ${color}, transparent);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            top: ${posY}%;
+            left: ${posX}%;
+            opacity: ${Math.random() * 0.3 + 0.1};
+            animation: pyramidFloat ${duration}s ease-in-out ${delay}s infinite;
+        `;
+
+        pyramidsContainer.appendChild(pyramid);
+    }
+}
+
+// تأثير المسح الضوئي للهولوجرام
+function initHologramScan() {
+    const scanElements = document.querySelectorAll('.hologram-overlay');
+
+    scanElements.forEach(scan => {
+        setInterval(() => {
+            scan.style.background = `linear-gradient(45deg, 
+                transparent 0%, 
+                hsl(${Math.random() * 360}, 100%, 60%) 50%, 
+                transparent 100%)`;
+        }, 2000);
+    });
+}
+
+// تأثير الاهتزاز النيون للعنواين
+function initNeonFlicker() {
+    const neonElements = document.querySelectorAll('.neon-text, .neon-subtitle');
+
+    setInterval(() => {
+        neonElements.forEach(element => {
+            const flickerIntensity = Math.random() * 0.3 + 0.7;
+            const hueRotate = Math.random() * 60 - 30;
+
+            element.style.filter = `
+                drop-shadow(0 0 10px currentColor)
+                brightness(${flickerIntensity})
+                hue-rotate(${hueRotate}deg)
+            `;
+        });
+    }, 100);
+}
+
+// تأثير الطفو العشوائي للعناصر
+function initRandomFloating() {
+    const floatingElements = document.querySelectorAll('.medal, .power-card, .kingdom-item');
+
+    floatingElements.forEach((element, index) => {
+        const duration = 6 + Math.random() * 4;
+        const delay = index * 0.5;
+
+        element.style.animation = `
+            floatElement ${duration}s ease-in-out ${delay}s infinite
+        `;
+    });
+}
+
+// تأثير التدوير الثلاثي الأبعاد للكروت
+function init3DCardTilt() {
+    const cards = document.querySelectorAll('.power-card');
+
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateY = (x - centerX) / 25;
+            const rotateX = (centerY - y) / 25;
+
+            card.style.transform = `
+                perspective(1000px)
+                rotateX(${rotateX}deg)
+                rotateY(${rotateY}deg)
+                translateZ(20px)
+            `;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+        });
+    });
+}
+
+// تأثير الموجة عند التمرير
+function initWaveEffect() {
+    const gates = document.querySelectorAll('.royal-gate');
+
+    gates.forEach(gate => {
+        gate.addEventListener('mouseenter', function(e) {
+            const wave = this.querySelector('.btn-wave') || document.createElement('div');
+            if (!wave.classList.contains('btn-wave')) {
+                wave.className = 'btn-wave';
+                this.appendChild(wave);
+            }
+
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            wave.style.cssText = `
+                position: absolute;
+                width: 100px;
+                height: 100px;
+                background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+                border-radius: 50%;
+                top: ${y - 50}px;
+                left: ${x - 50}px;
+                animation: waveExpand 0.6s ease-out;
+                pointer-events: none;
+            `;
+
+            setTimeout(() => wave.remove(), 600);
+        });
+    });
+}
+
+// تأثير تكبير الصورة عند التمرير
+function initImageZoom() {
+    const profileImage = document.querySelector('.profile-image-3d');
+
+    if (profileImage) {
+        profileImage.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.1) rotateY(10deg)';
+            this.style.filter = 'sepia(0) hue-rotate(0deg) contrast(1.2)';
+        });
+
+        profileImage.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1) rotateY(0deg)';
+            this.style.filter = 'sepia(0.3) hue-rotate(180deg) contrast(1.2)';
+        });
+    }
+}
+
+// تأثير الكتابة الآلية للعناوين
+function initTypewriterEffect() {
+    const titles = document.querySelectorAll('.neon-title, .neon-subtitle');
+
+    titles.forEach(title => {
+        const text = title.textContent;
+        title.textContent = '';
+
+        let i = 0;
+        const typeInterval = setInterval(() => {
+            if (i < text.length) {
+                title.textContent += text.charAt(i);
+                i++;
+            } else {
+                clearInterval(typeInterval);
+            }
+        }, 100);
+    });
+}
+
+// تأثير المطر الرقمي
+function initDigitalRain() {
+    const container = document.querySelector('.bg-3d');
+    const columns = Math.floor(window.innerWidth / 20);
+
+    for (let i = 0; i < columns; i++) {
+        const column = document.createElement('div');
+        column.className = 'digital-column';
+
+        column.style.cssText = `
+            position: absolute;
+            top: -100px;
+            left: ${i * 20}px;
+            width: 2px;
+            height: ${Math.random() * 100 + 50}px;
+            background: linear-gradient(transparent, #00f3ff, transparent);
+            animation: digitalRain ${Math.random() * 3 + 2}s linear infinite;
+            animation-delay: ${Math.random() * 5}s;
+            opacity: ${Math.random() * 0.5 + 0.1};
+        `;
+
+        container.appendChild(column);
+    }
+}
+
+// تأثير الاهتزاز عند التمرير على الأيقونات
+function initIconVibration() {
+    const icons = document.querySelectorAll('.kingdom-icon, .gate-icon');
+
+    icons.forEach(icon => {
+        icon.addEventListener('mouseenter', function() {
+            this.style.animation = 'vibration 0.3s ease-in-out';
+        });
+
+        icon.addEventListener('animationend', function() {
+            this.style.animation = '';
+        });
+    });
+}
+
+// تأثير التوهج المتتابع
+function initSequentialGlow() {
+    const socialItems = document.querySelectorAll('.kingdom-item');
+
+    setInterval(() => {
+        socialItems.forEach((item, index) => {
+            setTimeout(() => {
+                item.style.boxShadow = '0 0 30px rgba(0, 243, 255, 0.5)';
+                setTimeout(() => {
+                    item.style.boxShadow = '';
+                }, 500);
+            }, index * 200);
+        });
+    }, 3000);
+}
+
+// فتح الواتساب الملكي
+function openRoyalWhatsApp() {
+    const message = encodeURIComponent("مرحبا يا صاحب الجلالة الملك مصطفى نوفل هل يمكنني الاستفسار عن شئ من فضلك");
+    window.open(`https://wa.me/2001012919445?text=${message}`, '_blank');
+}
+
+// تأثير الصوت عند التفاعل (اختياري)
+function initInteractionSounds() {
+    const interactiveElements = document.querySelectorAll('.kingdom-item, .royal-gate, .power-card');
+
+    interactiveElements.forEach(element => {
+        element.addEventListener('click', function() {
+            // يمكن إضافة أصوات هنا لو تريد
+            console.log('تفاعل مع:', this.textContent);
+        });
+    });
+}
+
+// تأثير البارالاكس عند التمرير
+function initParallaxEffect() {
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const rate = scrolled * -0.5;
+
+        const parallaxElements = document.querySelectorAll('.bg-3d, .mega-cycles');
+        parallaxElements.forEach(element => {
+            element.style.transform = `translateY(${rate}px)`;
+        });
+    });
+}
+
+// تأثير الإضاءة الديناميكية
+function initDynamicLighting() {
+    document.addEventListener('mousemove', (e) => {
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+
+        document.documentElement.style.setProperty('--mouse-x', x);
+        document.documentElement.style.setProperty('--mouse-y', y);
+    });
+}
+
+// تهيئة كل التأثيرات عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 تهيئة التأثيرات الخارقة...');
+
+    // تشغيل جميع التأثيرات
+    initNeonParticles();
+    createFloatingPyramids();
+    initHologramScan();
+    initNeonFlicker();
+    initRandomFloating();
+    init3DCardTilt();
+    initWaveEffect();
+    initImageZoom();
+    initIconVibration();
+    initSequentialGlow();
+    initInteractionSounds();
+    initParallaxEffect();
+    initDynamicLighting();
+
+    // تأثيرات إضافية للشاشات الكبيرة فقط
+    if (window.innerWidth > 768) {
+        initDigitalRain();
+        initTypewriterEffect();
+    }
+
+    console.log('🎉 تم تحميل كل التأثيرات بنجاح!');
+});
+
+// إضافة أنيميشنات CSS ديناميكية
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes particleFloat {
+        0%, 100% { 
+            transform: translate(0, 0) rotate(0deg);
+            opacity: 0.2;
+        }
+        25% { 
+            transform: translate(20px, 20px) rotate(90deg);
+            opacity: 0.5;
+        }
+        50% { 
+            transform: translate(-10px, 30px) rotate(180deg);
+            opacity: 0.3;
+        }
+        75% { 
+            transform: translate(30px, -10px) rotate(270deg);
+            opacity: 0.6;
+        }
+    }
+
+    @keyframes pyramidFloat {
+        0%, 100% { 
+            transform: translateY(0px) rotate(0deg) scale(1);
+            opacity: 0.1;
+        }
+        50% { 
+            transform: translateY(-100px) rotate(180deg) scale(1.2);
+            opacity: 0.3;
+        }
+    }
+
+    @keyframes floatElement {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        33% { transform: translateY(-10px) rotate(1deg); }
+        66% { transform: translateY(-5px) rotate(-1deg); }
+    }
+
+    @keyframes waveExpand {
+        0% { 
+            transform: scale(0.1);
+            opacity: 1;
+        }
+        100% { 
+            transform: scale(3);
+            opacity: 0;
+        }
+    }
+
+    @keyframes digitalRain {
+        0% { 
+            transform: translateY(-100px);
+            opacity: 0;
+        }
+        10% { 
+            opacity: 1;
+        }
+        90% { 
+            opacity: 1;
+        }
+        100% { 
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+    }
+
+    @keyframes vibration {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-2px); }
+        75% { transform: translateX(2px); }
+    }
+
+    .neon-particle {
+        will-change: transform, opacity;
+    }
+
+    .pyramid {
+        will-change: transform, opacity;
+    }
+
+    .digital-column {
+        will-change: transform, opacity;
+    }
+`;
+document.head.appendChild(style);
+
+// تحسين الأداء للجوال
+if ('ontouchstart' in window) {
+    document.body.classList.add('touch-device');
+}
+
+// تحديث التأثيرات عند تغيير حجم النافذة
+window.addEventListener('resize', function() {
+    // إعادة إنشاء المطر الرقمي ليتناسب مع الحجم الجديد
+    const oldColumns = document.querySelectorAll('.digital-column');
+    oldColumns.forEach(col => col.remove());
+
+    if (window.innerWidth > 768) {
+        initDigitalRain();
+    }
+});
+
+console.log('✨ نظام التأثيرات جاهز للعمل!');
